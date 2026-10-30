@@ -12,7 +12,9 @@ from func_bpb_set import bpb_set
 from func_command_com_builtins import command_com_copy, command_com_keyword_exist
 from func_command_com_cmdline_length import command_com_cmdline_length
 from func_command_com_psp_checks import command_com_psp_fcbs
-from func_country import get_country
+from func_country import (get_country, get_country_invalid, get_country_table, get_codepage,
+                          get_country_upcase, get_country_yesno)
+
 from func_disk import three_drives_vfs, int21_disk_info
 from func_ds2_dirops import (ds2_delete_common, ds2_find_common, ds2_find_first,
                              ds2_find_mixed_wild_plain, ds2_rename_common)
@@ -107,9 +109,59 @@ class OurTestCase(BaseTestCase):
         drv_removable(self)
 
     @mark('nlstest')
-    def test_get_country(self):
-        """Get country settings"""
-        get_country(self)
+    def test_get_codepage(self):
+        """Get country setting codepage"""
+        get_codepage(self)
+
+    @mark('nlstest')
+    def test_get_country38(self):
+        """Get country settings int21/38"""
+        get_country(self, "38")
+
+    @mark('nlstest')
+    def test_get_country6501(self):
+        """Get country settings int21/6501"""
+        get_country(self, "6501")
+
+    @mark('nlstest')
+    def test_get_country6502(self):
+        """Get country uppercase table int21/6502"""
+        get_country_table(self, "6502")
+
+    @mark('nlstest')
+    def test_get_country6504(self):
+        """Get country uppercase filename table int21/6504"""
+        get_country_table(self, "6504")
+
+    @mark('nlstest')
+    def test_get_country6505(self):
+        """Get country filename characters table int21/6505"""
+        get_country_table(self, "6505")
+
+    @mark('nlstest')
+    def test_get_country6520(self):
+        """Get country upcase character int21/6520"""
+        get_country_upcase(self, "6520")
+
+    @mark('nlstest')
+    def test_get_country6521(self):
+        """Get country upcase string length int21/6521"""
+        get_country_upcase(self, "6521")
+
+    @mark('nlstest')
+    def test_get_country6522(self):
+        """Get country upcase string asciiz int21/6522"""
+        get_country_upcase(self, "6522")
+
+    @mark('nlstest')
+    def test_get_country_invalid(self):
+        """Get country invalid for errorcode check"""
+        get_country_invalid(self)
+
+    @mark('nlstest')
+    def test_get_country_yesno(self):
+        """Get country yes / no"""
+        get_country_yesno(self)
 
     def test_mscdex_stub(self):
         """MSCDEX stub answers with no CD-ROM drive"""
@@ -1686,6 +1738,10 @@ DRDOS701TestCase = drdos701(OurTestCase, {
     "test_sfn_findfirst": KNOWNFAIL,
     "test_libi86_item_056": KNOWNFAIL,
     "test_libi86_item_104": KNOWNFAIL,
+    "test_get_country6504": KNOWNFAIL,
+    "test_get_country6522": KNOWNFAIL,
+    "test_get_country_yesno": UNSUPPORTED,
+    "test_get_country_invalid": KNOWNFAIL,
 })
 
 FRDOS120TestCase = frdos120(OurTestCase, {
@@ -1760,6 +1816,7 @@ FRDOS120TestCase = frdos120(OurTestCase, {
     "test_fat_label_create_predir": KNOWNFAIL,
     "test_sfn_truename": KNOWNFAIL,
     "test_sfn_findfirst": KNOWNFAIL,
+    "test_get_country_yesno": UNSUPPORTED,
 })
 
 FRDOS130TestCase = frdos130(OurTestCase, {
@@ -1816,6 +1873,7 @@ FRDOS130TestCase = frdos130(OurTestCase, {
     "test_sfn_findfirst": KNOWNFAIL,
     "test_libi86_item_056": KNOWNFAIL,
     "test_libi86_item_104": KNOWNFAIL,
+    "test_get_country_yesno": UNSUPPORTED,
 })
 
 FRDOSGITTestCase = frdosgit(OurTestCase, {
@@ -1866,6 +1924,8 @@ MSDOS622TestCase = msdos622(OurTestCase, {
     "test_fat_label_create_bpb32": UNSUPPORTED,
     "test_fat_label_create_on_lfns": UNSUPPORTED,
     "test_libi86_item_104": KNOWNFAIL,
+    "test_get_country6504": KNOWNFAIL,
+    "test_get_country_yesno": UNSUPPORTED,
 })
 
 MSDOS700TestCase = msdos700(OurTestCase, {
@@ -1881,6 +1941,7 @@ MSDOS700TestCase = msdos700(OurTestCase, {
     "test_lfs_disk_info_fat32": UNSUPPORTED,
     "test_lfs_disk_info_mfs": KNOWNFAIL,
     "test_passing_dos_errorlevel_back": KNOWNFAIL,
+    "test_get_country_yesno": UNSUPPORTED,
 })
 
 MSDOS710TestCase = msdos710(OurTestCase, {
@@ -1896,6 +1957,8 @@ MSDOS710TestCase = msdos710(OurTestCase, {
     r"test_fat_ds3_share_.*": UNSUPPORTED,
     "test_lfs_disk_info_mfs": KNOWNFAIL,
     "test_passing_dos_errorlevel_back": KNOWNFAIL,
+    "test_get_codepage": KNOWNFAIL,  # need to update the 7.10 image, we have some artifact that makes it report system codepage of 936
+    "test_get_country_yesno": UNSUPPORTED,
 })
 
 PPDOSGITTestCase = ppdosgit(OurTestCase, {
@@ -1910,6 +1973,7 @@ PPDOSGITTestCase = ppdosgit(OurTestCase, {
     "test_fat_bpb_set_volume_ioctl32": UNSUPPORTED,
     "test_floppy_img": UNSUPPORTED,
     "test_floppy_vfs": UNSUPPORTED,
+    "test_get_country_yesno": UNSUPPORTED,
 })
 
 if __name__ == '__main__':
