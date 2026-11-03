@@ -407,6 +407,16 @@ def ppdosgit(baseclass, actions):
             cls.autoexec = "fdppauto.bat"
             cls.confsys = "fdppconf.sys"
 
+            # FDPP doesn't ship with a country.sys, but it'll use one it finds
+            cls.country_sys = Path(environ.get("FDOS_COUNTRY_SYS", "../fdos/country.git/country.sys"))
+            if not cls.country_sys.is_file():
+                cls.country_sys = None
+
             cls.setUpClassPost()
+
+        def setUp(self):
+            super().setUp()
+            if self.country_sys:
+                copy(self.country_sys, self.workdir)
 
     return PPDOSGITTestCase
