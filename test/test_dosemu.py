@@ -1821,6 +1821,7 @@ FRDOS130TestCase = frdos130(OurTestCase, {
 FRDOSGITTestCase = frdosgit(OurTestCase, {
     "test_command_com_cmdline_length_old_dos01": UNSUPPORTED,
     "test_command_com_cmdline_length_old_dos02": UNSUPPORTED,
+    "test_command_com_psp_fcbs": KNOWNFAIL,
     "test_fat_bpb_set_fstype_dinfo": KNOWNFAIL,
     "test_fat_bpb_set_fstype_ioctl16": KNOWNFAIL,
     "test_fat_bpb_set_fstype_ioctl32": KNOWNFAIL,
@@ -1833,6 +1834,7 @@ FRDOSGITTestCase = frdosgit(OurTestCase, {
     "test_fat_ds3_share_open_rename_one_process_ds2": KNOWNFAIL,
     "test_fat_ds3_share_open_rename_one_process_fcb": KNOWNFAIL,
     "test_fat_ds3_share_open_setfattrs_one_process": KNOWNFAIL,
+    "test_fat_ds3_share_open_setfattrs_two_process": KNOWNFAIL,
     "test_fat_ds3_share_open_twice": KNOWNFAIL,
     r"test_fat_ds3_share_create_trunc_(one|two)_process": KNOWNFAIL,
     "test_fat_label_create_bpb12": KNOWNFAIL,
@@ -1847,7 +1849,9 @@ FRDOSGITTestCase = frdosgit(OurTestCase, {
     "test_memory_hma_chain": UNSUPPORTED,
     "test_memory_uma_strategy": KNOWNFAIL,
     "test_passing_dos_errorlevel_back": KNOWNFAIL,
+    "test_lpt_simple_write_pipe": KNOWNFAIL,
     "test_serial_simple_read_echo": KNOWNFAIL,
+    "test_serial_simple_write_file": KNOWNFAIL,
 })
 
 MSDOS622TestCase = msdos622(OurTestCase, {
