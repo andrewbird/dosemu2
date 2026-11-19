@@ -11,6 +11,10 @@ def ndis_mac_driver(self, path):
     sends an ARP request and waits for slirp to answer it, which makes
     the reply come back as an indication.
     """
+    ifile = self.scrdir.parent / 'src' / 'include' / 'ndis.h'
+    if not ifile.is_file():
+        self.skipTest('partial checkout')
+
     edir = self.scrdir / "ndis"
 
     if not getattr(self.__class__, 'ndismade', False):
