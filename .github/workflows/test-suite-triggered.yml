@@ -16,8 +16,9 @@ on:
 # workflow_dispatch:
 
 jobs:
-  triggered:
-    name: "Test Suite (standard-${{ matrix.runtype }}-${{ matrix.os }})"
+  worker:
+    name: "standard-${{ matrix.runtype }}-${{ matrix.os }}"
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
@@ -32,8 +33,13 @@ jobs:
               '[{"os": "ubuntu-24.04", "runtype": "simple"}]' ||
               '[{"os": "ubuntu-24.04", "runtype": "normal"}]'
           ) }}
-    uses: ./.github/workflows/test-suite-worker.yml
-    with:
-      bldtype: 'standard'
-      runtype: ${{ matrix.runtype }}
-      os: ${{ matrix.os }}
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 50
+
+    - uses: ./.github/actions/test-suite-worker
+      with:
+        bldtype: 'standard'
+        runtype: ${{ matrix.runtype }}
+        os: ${{ matrix.os }}
